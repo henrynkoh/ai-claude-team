@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskForce Kanban Demo (Next.js)
 
-## Getting Started
+TaskForce.AI 스타일의 멀티 에이전트 개발 운영 방식을, Cursor + 파일 기반 칸반 구조로 재현한 프로젝트입니다.
 
-First, run the development server:
+## What This Project Does
+
+- 멀티 에이전트 작업을 티켓 단위로 관리합니다.
+- `todo -> in_progress -> done` 상태 이동을 파일 시스템으로 영속화합니다.
+- 각 티켓의 `activity log`를 남겨 터미널 로그 휘발 문제를 줄입니다.
+- PM 관점에서 `taskforce_dashboard.md`만으로 전체 진행 상황을 파악할 수 있습니다.
+
+## Project Structure
+
+- `src/app/page.tsx`: 영상 요약 테이블 UI
+- `.cursor/skills/taskforce-kanban/SKILL.md`: TaskForce Kanban 운영 스킬
+- `.cursor/agents/*.md`: PM / Backend / Frontend / Test 역할 프롬프트
+- `taskforce_kanban/`: 보드 상태와 티켓/로그 저장
+- `MANUAL.md`: 운영 매뉴얼
+- `TUTORIAL.md`: 단계별 튜토리얼
+- `QUICKSTART.md`: 5분 퀵스타트
+- `ADS.md`: 채널별 홍보 카피 모음
+
+## Install & Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 `http://localhost:3000` 실행
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Kick-off Prompt (Cursor Agent Mode)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+You are coordinating a multi-agent team using the TaskForce Kanban skill.
 
-## Learn More
+Project goal: Build a daily quote dashboard app in this repo.
+- Fetch random quote from a public API
+- Show quote + author
+- Add refresh button
+- Add tests
 
-To learn more about Next.js, take a look at the following resources:
+Rules:
+1) FIRST initialize taskforce_kanban board if missing.
+2) Break work into 8-12 tickets and create JSON files in taskforce_kanban/todo/.
+3) Refresh taskforce_dashboard.md after every state change.
+4) Have role agents claim tickets, log progress, and move tickets to done/.
+5) Report dashboard summary every few steps.
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Recommended Reading Order
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. `QUICKSTART.md`
+2. `TUTORIAL.md`
+3. `MANUAL.md`
+4. `ADS.md` (배포/홍보용)
